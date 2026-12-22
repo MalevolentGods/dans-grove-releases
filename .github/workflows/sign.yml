@@ -14,7 +14,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: test "$(gh release view "$GITHUB_REF_NAME" --json isDraft -q .isDraft)" = true
       - name: Build inventories and sign the release
-        uses: MalevolentGods/mg-catalog@808413568bf1e47a16a233cc71c2f7033361f906
+        uses: MalevolentGods/mg-catalog@ea6e739f6dcead5a60050f99ec24cf915d582dce
         with:
+          draft-only: "true"
           signing-key: ${{ secrets.MG_GAME_SIGNING_KEY }}
           token: ${{ github.token }}
