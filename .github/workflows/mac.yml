@@ -53,7 +53,7 @@ jobs:
           const {build,Platform,Arch}=require('electron-builder'),path=require('path')
           build({projectDir:path.resolve('app'),targets:Platform.MAC.createTarget(['dir'],Arch.arm64),publish:'never',config:{
             productName:"Dan's Grove",appId:'com.malevolentgods.dansgrove',electronVersion:'33.4.11',
-            directories:{output:path.resolve('output')},mac:{identity:null,icon:path.resolve('resources/icon.png'),category:'public.app-category.games'},
+            directories:{output:path.resolve('output'),buildResources:path.resolve('resources')},mac:{identity:null,icon:path.resolve('resources/icon.png'),category:'public.app-category.games'},
             extraResources:[{from:path.resolve('resources/icon.png'),to:'icon.png'}],npmRebuild:false,
             asarUnpack:['node_modules/node-llama-cpp/**/*','node_modules/@node-llama-cpp/**/*'],
             files:['**/*','!package-lock.json','!**/*.map']
