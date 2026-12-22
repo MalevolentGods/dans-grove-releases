@@ -63,12 +63,12 @@ jobs:
         run: |
           set -eu
           app="Dan's Grove.app"
+          codesign --force --deep --sign - "output/mac-arm64/$app"
           cp -RL "output/mac-arm64/$app" "$app"
           test -z "$(find "$app" -type l -print -quit)"
           exe="$app/Contents/MacOS/Dan's Grove"
-          lipo -verify_arch arm64 "$exe"
+          lipo "$exe" -verify_arch arm64
           test -n "$(find "$app/Contents/Resources/app.asar.unpacked" -name llama-addon.node -print -quit)"
-          codesign --force --sign - "$exe"
           node <<'NODE'
           const {_electron}=require('playwright')
           ;(async()=>{
